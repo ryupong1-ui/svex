@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f36b21">
+  <meta name="description" content="ติดตามสถานะพัสดุ Flash Express ผ่าน SugarView Express">
+  <title>ติดตามพัสดุ | SugarView Express</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+  <div class="announcement">
+    <span class="pulse"></span>
+    ตรวจสอบสถานะพัสดุของคุณได้ที่นี่
+  </div>
+
+  <header class="header">
+
+    <a class="brand" href="/">
+      <span class="brand-mark">SV</span>
+      <span class="brand-copy">
+        <strong>SugarView</strong>
+        <small>EXPRESS</small>
+      </span>
+    </a>
+
+    <nav id="mainNav">
+      <a href="/">หน้าแรก</a>
+      <a href="/services">บริการของเรา</a>
+      <a href="/tracking" class="active">ติดตามพัสดุ</a>
+      <a href="/about">เกี่ยวกับเรา</a>
+      <a href="/contact">ติดต่อเรา</a>
+    </nav>
+
+    <div class="actions">
+      <a class="pill" href="/contact">ติดต่อร้าน</a>
+      <button class="menu" id="menuToggle" aria-label="เปิดเมนู">☰</button>
+    </div>
+
+  </header>
+
+  <main>
+
+    <section class="tracking-hero">
+
+      <div class="eyebrow">PARCEL TRACKING</div>
+
+      <h1>
+        ติดตามพัสดุ<br>
+        <em>ของคุณได้ง่าย ๆ</em>
+      </h1>
+
+      <p>
+        กรอกหมายเลขพัสดุ Flash Express
+        เพื่อเข้าสู่ระบบตรวจสอบสถานะพัสดุ
+      </p>
+
+      <div class="tracking-box">
+
+        <div class="tracking-brand">
+          <span class="tracking-logo">F↗</span>
+
+          <div>
+            <strong>FLASH EXPRESS</strong>
+            <small>PARCEL TRACKING</small>
+          </div>
+        </div>
+
+        <form id="trackingForm">
+
+          <label for="trackingNumber">
+            หมายเลขพัสดุ
+          </label>
+
+          <input
+            type="text"
+            id="trackingNumber"
+            name="trackingNumber"
+            placeholder="กรอกหมายเลขพัสดุของคุณ"
+            autocomplete="off"
+            required
+          >
+
+          <button class="btn primary tracking-submit" type="submit">
+            ตรวจสอบสถานะพัสดุ ↗
+          </button>
+
+        </form>
+
+        <p class="tracking-note">
+          ระบบจะนำคุณไปยังเว็บไซต์ Flash Express
+          เพื่อแสดงข้อมูลการจัดส่งล่าสุด
+        </p>
+
+      </div>
+
+    </section>
+
+    <section class="section">
+
+      <div class="heading">
+        <div>
+          <div class="eyebrow">HOW TO TRACK</div>
+          <h2>วิธีติดตามพัสดุ</h2>
+        </div>
+      </div>
+
+      <div class="cards">
+
+        <article class="card reveal">
+          <div class="card-icon">01</div>
+          <h3>เตรียมเลขพัสดุ</h3>
+          <p>
+            ตรวจสอบหมายเลขพัสดุจากใบเสร็จ
+            หรือข้อมูลการจัดส่ง
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon">02</div>
+          <h3>กรอกหมายเลข</h3>
+          <p>
+            นำหมายเลขพัสดุกรอกลงในช่อง
+            ติดตามพัสดุด้านบน
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon">03</div>
+          <h3>ตรวจสอบสถานะ</h3>
+          <p>
+            กดปุ่มตรวจสอบเพื่อเข้าสู่ระบบ
+            Flash Express
+          </p>
+        </article>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+
+    <a class="brand" href="/">
+      <span class="brand-mark">SV</span>
+      <span class="brand-copy">
+        <strong>SugarView</strong>
+        <small>EXPRESS</small>
+      </span>
+    </a>
+
+    <p>ส่งง่าย สบายใจ ทุกกล่อง</p>
+
+    <small>
+      © <span data-year></span> SUGARVIEW EXPRESS
+    </small>
+
+  </footer>
+
+  <script src="/app.js"></script>
+
+</body>
+</html>
