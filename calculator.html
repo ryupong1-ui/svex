@@ -1,313 +1,328 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f97316">
-    <title>คำนวณค่าขนส่ง | SugarView Express</title>
-    <link rel="stylesheet" href="/styles.css">
-
-    <style>
-        .calculator-page {
-            max-width: 1000px;
-            margin: 60px auto;
-            padding: 24px;
-        }
-
-        .calculator-heading {
-            text-align: center;
-            margin-bottom: 35px;
-        }
-
-        .calculator-heading h1 {
-            font-size: clamp(28px, 5vw, 42px);
-            margin-bottom: 12px;
-        }
-
-        .calculator-card {
-            background: var(--card-bg, #fff);
-            border: 1px solid #e5e7eb;
-            border-radius: 24px;
-            padding: 28px;
-            margin-bottom: 24px;
-            box-shadow: 0 12px 35px rgba(0,0,0,.05);
-        }
-
-        .calculator-card h2 {
-            font-size: 20px;
-            margin-bottom: 20px;
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .form-group.full {
-            grid-column: 1 / -1;
-        }
-
-        .form-group label {
-            font-weight: 600;
-            font-size: 14px;
-        }
-
-        .form-group input,
-        .form-group select {
-            width: 100%;
-            min-height: 48px;
-            padding: 12px 14px;
-            border: 1px solid #d1d5db;
-            border-radius: 12px;
-            font: inherit;
-            background: #fff;
-            color: #111827;
-        }
-
-        .form-group input:focus,
-        .form-group select:focus {
-            outline: 2px solid #f97316;
-            border-color: #f97316;
-        }
-
-        .address-preview {
-            background: #fff7ed;
-            border: 1px solid #fed7aa;
-            border-radius: 14px;
-            padding: 16px;
-            color: #9a3412;
-            line-height: 1.8;
-        }
-
-        .dimension-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-        }
-
-        .calculate-button {
-            width: 100%;
-            min-height: 54px;
-            border: 0;
-            border-radius: 14px;
-            background: #f97316;
-            color: white;
-            font-size: 17px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: .2s;
-        }
-
-        .calculate-button:hover {
-            background: #ea580c;
-            transform: translateY(-2px);
-        }
-
-        .official-note {
-            margin-top: 18px;
-            padding: 16px;
-            border-radius: 14px;
-            background: #f3f4f6;
-            color: #4b5563;
-            font-size: 13px;
-            line-height: 1.7;
-        }
-
-        .official-link {
-            display: block;
-            margin-top: 15px;
-            text-align: center;
-            color: #ea580c;
-            font-weight: 700;
-        }
-
-        @media(max-width: 650px) {
-            .calculator-page {
-                margin: 25px auto;
-                padding: 14px;
-            }
-
-            .calculator-card {
-                padding: 20px 16px;
-            }
-
-            .form-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .form-group.full {
-                grid-column: auto;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f36b21">
+  <meta name="description" content="คำนวณค่าขนส่ง Flash Express กับ SugarView Express">
+  <title>คำนวณค่าขนส่ง | SugarView Express</title>
+  <link rel="stylesheet" href="/styles.css">
 </head>
 
 <body>
 
-<header class="header">
-    <div class="container">
-        <a href="/" class="logo">SugarView Express</a>
+  <!-- Announcement -->
+  <div class="announcement">
+    <span class="pulse"></span>
+    พร้อมให้บริการรับฝากส่งพัสดุ
+  </div>
 
-        <button id="menuToggle" aria-label="เปิดเมนู">☰</button>
+  <!-- Header -->
+  <header class="header">
 
-        <nav id="mainNav">
-            <a href="/">หน้าแรก</a>
-            <a href="/services">บริการ</a>
-            <a href="/tracking">ติดตามพัสดุ</a>
-            <a href="/calculator" class="active">คำนวณค่าขนส่ง</a>
-            <a href="/about">เกี่ยวกับเรา</a>
-            <a href="/contact">ติดต่อเรา</a>
-        </nav>
-    </div>
-</header>
-
-<main class="calculator-page">
-
-    <div class="calculator-heading">
-        <p style="color:#f97316;font-weight:700">
-            FLASH EXPRESS SHIPPING
-        </p>
-        <h1>คำนวณราคาค่าขนส่ง</h1>
-        <p>ตรวจสอบค่าจัดส่งพัสดุจาก SugarView Express</p>
-    </div>
-
-    <form id="shippingCalculator">
-
-        <section class="calculator-card">
-            <h2>📍 ที่อยู่ผู้ส่ง</h2>
-
-            <div class="address-preview">
-                <strong>SugarView Express</strong><br>
-                แขวงท่าแร้ง เขตบางเขน<br>
-                กรุงเทพมหานคร 10220
-            </div>
-
-            <input type="hidden" name="sender" value="แขวงท่าแร้ง เขตบางเขน กรุงเทพมหานคร 10220">
-        </section>
-
-        <section class="calculator-card">
-            <h2>📦 ที่อยู่ผู้รับ</h2>
-
-            <div class="form-grid">
-
-                <div class="form-group full">
-                    <label>รหัสไปรษณีย์</label>
-                    <input
-                        type="text"
-                        id="postcode"
-                        name="postcode"
-                        inputmode="numeric"
-                        maxlength="5"
-                        pattern="[0-9]{5}"
-                        placeholder="กรอกรหัสไปรษณีย์ 5 หลัก"
-                        required>
-                </div>
-
-                <div class="form-group">
-                    <label>จังหวัด</label>
-                    <input id="province" placeholder="ระบุจังหวัด" required>
-                </div>
-
-                <div class="form-group">
-                    <label>เขต / อำเภอ</label>
-                    <input id="district" placeholder="ระบุเขตหรืออำเภอ" required>
-                </div>
-
-                <div class="form-group full">
-                    <label>แขวง / ตำบล</label>
-                    <input id="subdistrict" placeholder="ระบุแขวงหรือตำบล" required>
-                </div>
-
-            </div>
-        </section>
-
-        <section class="calculator-card">
-            <h2>⚖️ รายละเอียดพัสดุ</h2>
-
-            <div class="form-grid">
-
-                <div class="form-group">
-                    <label>น้ำหนัก (กิโลกรัม)</label>
-                    <input
-                        type="number"
-                        id="weight"
-                        min="0.01"
-                        max="50"
-                        step="0.01"
-                        placeholder="เช่น 1.5"
-                        required>
-                </div>
-
-                <div class="form-group">
-                    <label>ประเภทสินค้า</label>
-                    <select id="productType">
-                        <option value="ทั่วไป">สินค้าทั่วไป</option>
-                        <option value="เปราะบาง">สินค้าแตกหักง่าย</option>
-                        <option value="เอกสาร">เอกสาร</option>
-                    </select>
-                </div>
-
-            </div>
-
-            <h3 style="margin:24px 0 14px">ขนาดพัสดุ (เซนติเมตร)</h3>
-
-            <div class="dimension-grid">
-
-                <div class="form-group">
-                    <label>ยาว</label>
-                    <input type="number" id="length" min="0" step="0.1" placeholder="ยาว">
-                </div>
-
-                <div class="form-group">
-                    <label>กว้าง</label>
-                    <input type="number" id="width" min="0" step="0.1" placeholder="กว้าง">
-                </div>
-
-                <div class="form-group">
-                    <label>สูง</label>
-                    <input type="number" id="height" min="0" step="0.1" placeholder="สูง">
-                </div>
-
-            </div>
-        </section>
-
-        <button type="submit" class="calculate-button">
-            ตรวจสอบราคาค่าขนส่ง
-        </button>
-
-    </form>
-
-    <div class="official-note">
-        <strong>หมายเหตุ</strong><br>
-        การตรวจสอบราคาจริงจะดำเนินการผ่านระบบทางการของ Flash Express
-        ราคาขึ้นอยู่กับพื้นที่ น้ำหนัก ขนาด และเงื่อนไขการจัดส่ง
-    </div>
-
-    <a
-        class="official-link"
-        href="https://www.flashexpress.co.th/fle/check-price/?lang=th"
-        target="_blank"
-        rel="noopener noreferrer">
-        เปิดระบบคำนวณราคาทางการของ Flash Express ↗
+    <a class="brand" href="/">
+      <span class="brand-mark">SV</span>
+      <span class="brand-copy">
+        <strong>SugarView</strong>
+        <small>EXPRESS</small>
+      </span>
     </a>
 
-</main>
+    <nav id="mainNav">
+      <a href="/">หน้าแรก</a>
+      <a href="/services">บริการของเรา</a>
+      <a href="/tracking">ติดตามพัสดุ</a>
+      <a href="/calculator" class="active">คำนวณค่าขนส่ง</a>
+      <a href="/about">เกี่ยวกับเรา</a>
+      <a href="/contact">ติดต่อเรา</a>
+    </nav>
 
-<footer class="footer">
-    <div class="container">
-        <p>© <span data-year></span> SugarView Express. All rights reserved.</p>
+    <div class="actions">
+      <a class="pill" href="/contact">ติดต่อร้าน</a>
+      <button class="menu" id="menuToggle" aria-label="เปิดเมนู">
+        ☰
+      </button>
     </div>
-</footer>
 
-<script src="/app.js"></script>
-<script src="/calculator.js"></script>
+  </header>
+
+  <main>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <div class="eyebrow">SHIPPING RATE CALCULATOR</div>
+
+      <h1>
+        คำนวณราคา<br>
+        <em>ค่าขนส่งพัสดุ</em>
+      </h1>
+
+      <p>
+        ตรวจสอบข้อมูลการจัดส่ง Flash Express
+        พร้อมกรอกข้อมูลต้นทางและปลายทาง
+        เพื่อประเมินค่าบริการผ่านระบบทางการ
+      </p>
+    </section>
+
+    <!-- Calculator -->
+    <section class="section calculator-section">
+
+      <div class="heading">
+        <div>
+          <div class="eyebrow">CALCULATOR</div>
+          <h2>
+            รายละเอียดการ<br>
+            <em>จัดส่งพัสดุ</em>
+          </h2>
+        </div>
+
+        <p>
+          กรุณากรอกข้อมูลให้ครบถ้วน
+          เพื่อใช้ตรวจสอบค่าจัดส่ง
+        </p>
+      </div>
+
+      <form id="shippingCalculator">
+
+        <!-- Sender -->
+        <div class="calculator-card reveal">
+
+          <div class="calculator-card-heading">
+            <div class="calculator-icon">01</div>
+            <div>
+              <h3>ข้อมูลผู้ส่ง</h3>
+              <p>Sender Information</p>
+            </div>
+          </div>
+
+          <div class="sender-address">
+            <span class="sender-tag">SUGARVIEW EXPRESS</span>
+
+            <h3>ที่อยู่ร้านค้า</h3>
+
+            <p>
+              แขวงท่าแร้ง เขตบางเขน<br>
+              กรุงเทพมหานคร 10220
+            </p>
+
+            <span class="sender-fixed">
+              ✓ กำหนดเป็นต้นทางอัตโนมัติ
+            </span>
+          </div>
+
+        </div>
+
+        <!-- Receiver -->
+        <div class="calculator-card reveal">
+
+          <div class="calculator-card-heading">
+            <div class="calculator-icon">02</div>
+            <div>
+              <h3>ข้อมูลผู้รับ</h3>
+              <p>Destination Information</p>
+            </div>
+          </div>
+
+          <div class="calculator-grid">
+
+            <div class="calculator-field full">
+              <label for="postcode">รหัสไปรษณีย์</label>
+              <input
+                type="text"
+                id="postcode"
+                inputmode="numeric"
+                maxlength="5"
+                placeholder="กรอกรหัสไปรษณีย์ 5 หลัก"
+                required
+              >
+            </div>
+
+            <div class="calculator-field">
+              <label for="province">จังหวัด</label>
+              <input
+                type="text"
+                id="province"
+                placeholder="เช่น กรุงเทพมหานคร"
+                required
+              >
+            </div>
+
+            <div class="calculator-field">
+              <label for="district">เขต / อำเภอ</label>
+              <input
+                type="text"
+                id="district"
+                placeholder="กรอกเขตหรืออำเภอ"
+                required
+              >
+            </div>
+
+            <div class="calculator-field full">
+              <label for="subdistrict">แขวง / ตำบล</label>
+              <input
+                type="text"
+                id="subdistrict"
+                placeholder="กรอกแขวงหรือตำบล"
+                required
+              >
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Parcel -->
+        <div class="calculator-card reveal">
+
+          <div class="calculator-card-heading">
+            <div class="calculator-icon">03</div>
+            <div>
+              <h3>รายละเอียดพัสดุ</h3>
+              <p>Parcel Information</p>
+            </div>
+          </div>
+
+          <div class="calculator-grid">
+
+            <div class="calculator-field">
+              <label for="weight">น้ำหนัก (กิโลกรัม)</label>
+              <input
+                type="number"
+                id="weight"
+                min="0.01"
+                max="50"
+                step="0.01"
+                placeholder="เช่น 1.50"
+                required
+              >
+            </div>
+
+            <div class="calculator-field">
+              <label for="productType">ประเภทสินค้า</label>
+              <select id="productType">
+                <option value="general">สินค้าทั่วไป</option>
+                <option value="fragile">สินค้าแตกหักง่าย</option>
+                <option value="document">เอกสาร</option>
+              </select>
+            </div>
+
+          </div>
+
+          <div class="dimension-heading">
+            <h3>ขนาดพัสดุ</h3>
+            <span>หน่วยเซนติเมตร (cm)</span>
+          </div>
+
+          <div class="dimension-grid">
+
+            <div class="calculator-field">
+              <label for="length">ยาว</label>
+              <input type="number" id="length" min="0" step="0.1" placeholder="0">
+            </div>
+
+            <div class="calculator-field">
+              <label for="width">กว้าง</label>
+              <input type="number" id="width" min="0" step="0.1" placeholder="0">
+            </div>
+
+            <div class="calculator-field">
+              <label for="height">สูง</label>
+              <input type="number" id="height" min="0" step="0.1" placeholder="0">
+            </div>
+
+          </div>
+
+          <p class="calculator-hint">
+            * กรอกขนาดพัสดุให้ครบทั้ง 3 ด้าน หากต้องการใช้ข้อมูลขนาดประกอบการตรวจสอบ
+          </p>
+
+        </div>
+
+        <!-- Submit -->
+        <div class="calculator-submit reveal">
+
+          <button type="submit" class="btn primary calculator-button">
+            ตรวจสอบค่าขนส่ง ↗
+          </button>
+
+          <p>
+            ระบบจะเปิดเว็บไซต์ Flash Express
+            เพื่อให้ตรวจสอบราคาผ่านระบบทางการ
+          </p>
+
+        </div>
+
+      </form>
+
+      <!-- Information -->
+      <div class="calculator-info reveal">
+        <div class="calculator-info-icon">i</div>
+
+        <div>
+          <strong>ข้อมูลเกี่ยวกับราคาค่าขนส่ง</strong>
+
+          <p>
+            ราคาค่าจัดส่งอาจแตกต่างกันตามน้ำหนัก ขนาดพัสดุ
+            ระยะทาง และเงื่อนไขพื้นที่ให้บริการ
+            SugarView Express จะแสดงราคาจริงเมื่อเชื่อมต่อ
+            กับระบบที่ Flash Express อนุญาตเท่านั้น
+          </p>
+
+          <a
+            href="https://www.flashexpress.co.th/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="textlink">
+            เว็บไซต์ Flash Express ↗
+          </a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section reveal">
+
+      <div>
+        <div class="eyebrow">SUGARVIEW EXPRESS</div>
+
+        <h2>พร้อมส่งพัสดุแล้วหรือยัง?</h2>
+
+        <p>สอบถามรายละเอียดบริการเพิ่มเติมได้ที่ร้าน</p>
+      </div>
+
+      <a href="/contact" class="btn dark-btn">
+        ติดต่อร้าน ↗
+      </a>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+
+    <a class="brand" href="/">
+      <span class="brand-mark">SV</span>
+
+      <span class="brand-copy">
+        <strong>SugarView</strong>
+        <small>EXPRESS</small>
+      </span>
+    </a>
+
+    <p>ส่งง่าย สบายใจ ทุกกล่อง</p>
+
+    <small>
+      © <span data-year></span> SUGARVIEW EXPRESS
+    </small>
+
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="/app.js"></script>
+  <script src="/calculator.js"></script>
 
 </body>
 </html>
