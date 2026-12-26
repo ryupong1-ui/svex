@@ -1,49 +1,58 @@
 document.addEventListener("DOMContentLoaded", () => {
+
     const form = document.getElementById("shippingCalculator");
-
-    if (!form) return;
-
     const postcode = document.getElementById("postcode");
 
+    if (!form || !postcode) return;
+
     postcode.addEventListener("input", () => {
-        postcode.value = postcode.value.replace(/\D/g, "").slice(0, 5);
+        postcode.value = postcode.value
+            .replace(/\D/g, "")
+            .slice(0, 5);
     });
 
     form.addEventListener("submit", (event) => {
+
         event.preventDefault();
 
-        const data = {
-            postcode: postcode.value.trim(),
-            province: document.getElementById("province").value.trim(),
-            district: document.getElementById("district").value.trim(),
-            subdistrict: document.getElementById("subdistrict").value.trim(),
-            weight: Number(document.getElementById("weight").value),
-            type: document.getElementById("productType").value,
-            length: Number(document.getElementById("length").value),
-            width: Number(document.getElementById("width").value),
-            height: Number(document.getElementById("height").value)
-        };
+        const requiredFields = [
+            "province",
+            "district",
+            "subdistrict"
+        ];
 
-        if (!/^\d{5}$/.test(data.postcode)) {
+        for (const id of requiredFields) {
+            if (!document.getElementById(id).value.trim()) {
+                alert("กรุณากรอกข้อมูลที่อยู่ปลายทางให้ครบ");
+                return;
+            }
+        }
+
+        if (!/^\d{5}$/.test(postcode.value)) {
             alert("กรุณากรอกรหัสไปรษณีย์ 5 หลัก");
+            postcode.focus();
             return;
         }
 
-        if (!data.province || !data.district || !data.subdistrict) {
-            alert("กรุณากรอกจังหวัด เขต/อำเภอ และแขวง/ตำบล");
+        const weight = Number(
+            document.getElementById("weight").value
+        );
+
+        if (!Number.isFinite(weight) || weight <= 0 || weight > 50) {
+            alert("กรุณากรอกน้ำหนักมากกว่า 0 และไม่เกิน 50 กิโลกรัม");
             return;
         }
 
-        if (!Number.isFinite(data.weight) || data.weight <= 0 || data.weight > 50) {
-            alert("กรุณากรอกน้ำหนักมากกว่า 0 และไม่เกิน 50 กก.");
-            return;
-        }
+        const dimensions = [
+            "length",
+            "width",
+            "height"
+        ].map(id => Number(document.getElementById(id).value || 0));
 
-        const dimensions = [data.length, data.width, data.height];
-        const hasAnyDimension = dimensions.some(value => value > 0);
+        const hasSomeDimension = dimensions.some(value => value > 0);
         const hasAllDimensions = dimensions.every(value => value > 0);
 
-        if (hasAnyDimension && !hasAllDimensions) {
+        if (hasSomeDimension && !hasAllDimensions) {
             alert("กรุณากรอกขนาดพัสดุให้ครบทั้ง 3 ด้าน");
             return;
         }
@@ -54,14 +63,20 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const officialURL =
-            "https://www.flashexpress.co.th/fle/check-price/?lang=th";
+            "https://www.flashexpress.co.th/";
 
         alert(
             "ตรวจสอบข้อมูลเรียบร้อยแล้ว\n\n" +
-            "ระบบจะเปิดหน้า Flash Express เพื่อให้ตรวจสอบราคาจริง\n" +
-            "กรุณากรอกข้อมูลผู้ส่งและผู้รับในระบบทางการอีกครั้ง"
+            "ระบบจะเปิดเว็บไซต์ Flash Express\n" +
+            "เพื่อดำเนินการตรวจสอบราคาผ่านระบบทางการ"
         );
 
-        window.open(officialURL, "_blank", "noopener,noreferrer");
+        window.open(
+            officialURL,
+            "_blank",
+            "noopener,noreferrer"
+        );
+
     });
+
 });
